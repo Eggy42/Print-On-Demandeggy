@@ -54,7 +54,7 @@ Phase 2 comes next and gets the most care, because the quality of the research d
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| **Etsy API approval delayed or limited** | Phase 2 research is thinner | Apply on day one; build the connector against the official docs; meanwhile use Claude web research and labelled manual imports |
+| **Etsy API approval delayed or limited** (requires an active shop first) | Phase 2 research is thinner | Open the shop first, then apply; build the connector against the official docs; meanwhile use Claude web research and labelled manual imports |
 | **No real sales data for competitors** | Can't know exactly what sells | Combine observable signals (review velocity, favorites, listing age, price) and label them as signals, never as sales. Our own sales data (Phase 5) becomes the strongest signal. |
 | **Intellectual property / trademark** | Etsy takedowns can suspend a shop | IP-risk factor in scoring; block lists for brands, characters, celebrities; AI check of phrases; manual trademark search link (USPTO) before approval; never copy competitor art |
 | **Print quality of AI art** | Blurry prints, returns | Resolution checks, upscaling, transparent PNG export, sample orders before scaling a product (approval-gated) |

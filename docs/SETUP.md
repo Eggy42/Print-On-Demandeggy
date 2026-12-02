@@ -53,11 +53,11 @@ The app also stops AI calls for the day once `DAILY_AI_BUDGET_USD` (default 5 US
 
 | When | Account | What you'll do | Cost |
 |---|---|---|---|
-| Phase 2 | **Etsy developer app** (etsy.com/developers) | Register an app and request access. Approval can take days to weeks. Start early. | Free |
+| Before Phase 2 | **Etsy shop** | Etsy only issues API keys to accounts with an **active shop**. Opening one requires shop details, billing info and a first listing. | 0.20 USD listing fee; Etsy may charge a one-time setup fee in some regions |
+| Phase 2 | **Etsy developer app** (etsy.com/developers) | Once the shop is active, register an app as the developer of your own tool. Approval can take days to weeks. | Free |
 | Phase 2 (optional) | Pinterest developer app, Reddit app | Apply for API access | Free; commercial approval required |
 | Phase 3 | **Google AI Studio** (aistudio.google.com) | Create a Gemini API key with billing enabled | Per image |
 | Phase 4 | **Printify** | Sign up, connect your Etsy shop, create a Personal Access Token (My profile → Connections) | Free plan |
-| Phase 4 | **Etsy shop** | Open a seller account if you don't have one | Etsy listing and transaction fees |
 | Phase 6 | GitHub repository secret | Add `CRON_SECRET` and the site URL for scheduled runs | Free |
 
 I'll give exact click-by-click steps for each when we get there.
