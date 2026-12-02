@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { agentEvents, agentRuns, notifications, researchCooldowns } from "@/lib/db/schema";
 import { requestApproval } from "@/lib/governance/approvals";
 import { getAgent } from "./registry";
-import { NonRetryableError, type AgentContext, type Trigger } from "./types";
+import { NonRetryableError, type AgentContext, type AgentDefinition, type Trigger } from "./types";
 
 /** A run older than this that is still "running" is assumed dead and no longer blocks new runs. */
 const STALE_LOCK_MS = 30 * 60_000;
@@ -36,6 +36,12 @@ function isRetryable(err: unknown) {
 export async function runAgent(agentId: string, opts: RunOptions): Promise<RunOutcome> {
   const agent = getAgent(agentId);
   if (!agent) throw new Error(`Unknown agent: ${agentId}`);
+  return runAgentDefinition(agent, opts);
+}
+
+/** Runs a specific agent definition (used directly by tests). */
+export async function runAgentDefinition(agent: AgentDefinition, opts: RunOptions): Promise<RunOutcome> {
+  const agentId = agent.id;
   if (agent.status !== "ready") throw new Error(`${agent.name} is planned for Phase ${agent.phase} and cannot run yet.`);
 
   const parsedInput = agent.inputSchema.safeParse(opts.input ?? {});

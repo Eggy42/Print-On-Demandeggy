@@ -8,8 +8,9 @@ import { money, usd } from "@/lib/format";
 export const metadata: Metadata = { title: "Analytics" };
 
 function toWeeks(days: { day: string; revenue: number; profit: number }[]): WeeklyPoint[] {
+  // Count back from today so every point is a full 7 days (a partial week would fake a drop).
   const out: WeeklyPoint[] = [];
-  for (let i = 0; i < days.length; i += 7) {
+  for (let i = days.length % 7; i + 7 <= days.length; i += 7) {
     const chunk = days.slice(i, i + 7);
     out.push({
       week: chunk[0].day,

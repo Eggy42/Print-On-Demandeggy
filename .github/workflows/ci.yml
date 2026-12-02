@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: lantern
+          POSTGRES_PASSWORD: lantern_dev
+          POSTGRES_DB: lantern_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lantern" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: "true"
+      # Throwaway values for the CI database only — never real credentials.
+      DATABASE_URL: postgres://lantern:lantern_dev@localhost:5432/lantern_test
+      TEST_DATABASE_URL: postgres://lantern:lantern_dev@localhost:5432/lantern_test
+      SESSION_SECRET: ci-only-session-secret-0123456789abcdef
+      OWNER_EMAIL: owner@example.com
+      E2E_PASSWORD: ci-only-password-123
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Create a throwaway owner password hash
+        run: echo "OWNER_PASSWORD_HASH=$(PASSWORD=$E2E_PASSWORD npx tsx scripts/hash-password.ts | grep OWNER_PASSWORD_HASH | cut -d= -f2)" >> "$GITHUB_ENV"
+      - run: npm run db:migrate
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

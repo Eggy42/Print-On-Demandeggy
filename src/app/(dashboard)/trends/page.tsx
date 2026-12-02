@@ -49,7 +49,7 @@ export default async function TrendsPage() {
         {rows.length === 0 ? (
           <EmptyState icon={<Flame className="size-5" />} title="No trends tracked yet">
             In Phase 2 the Viral Trend Discovery agent will record observations from Google Trends, Pinterest, Reddit, Etsy and the
-            public web, and keep their history so you can see what's rising or fading.
+            public web, and keep their history so you can see what&apos;s rising or fading.
           </EmptyState>
         ) : (
           <Table>
@@ -70,10 +70,10 @@ export default async function TrendsPage() {
                 return (
                   <tr key={t.id} className="hover:bg-surface-2/60">
                     <td className={td}>
-                      <p className="flex items-center gap-1.5 font-medium">
-                        {t.name} {t.isDemo && <DemoTag />}
+                      <p className="min-w-40 font-medium">{t.name}</p>
+                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-3">
+                        {t.category ?? "—"} {t.isDemo && <DemoTag />}
                       </p>
-                      <p className="text-xs text-ink-3">{t.category ?? "—"}</p>
                     </td>
                     <td className={td}>
                       <div className="flex flex-wrap gap-1">
@@ -119,7 +119,7 @@ export default async function TrendsPage() {
         )}
       </Card>
       <p className="mt-3 text-xs text-ink-3">
-        Demand signal = latest relative search-interest index (0–100). Competition = active competing Etsy listings for the trend's
+        Demand signal = latest relative search-interest index (0–100). Competition = active competing Etsy listings for the trend&apos;s
         keywords. Neither is a sales figure.
       </p>
     </>

@@ -1,0 +1,7 @@
+# Netlify deploys the Next.js app automatically (OpenNext adapter).
+# Migrations run before each build so the database schema always matches the code.
+[build]
+  command = "npm run db:migrate && npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

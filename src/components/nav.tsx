@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Wordmark } from "./logo";
 
 const SECTIONS: { title: string; items: { href: string; label: string; icon: ReactNode; badgeKey?: "approvals" }[] }[] = [
@@ -104,8 +104,6 @@ export function Shell({
   demoBanner: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
 
   const bell = (
     <Link
